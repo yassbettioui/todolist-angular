@@ -1,0 +1,32 @@
+<div class="task-list-container">
+  <!-- Mode création -->
+  <app-add-task-form
+    *ngIf="!selectedTask"
+    (taskAdded)="onTaskAdded()">
+  </app-add-task-form>
+
+  <!-- Mode édition -->
+  <app-add-task-form
+    *ngIf="selectedTask"
+    [taskToEdit]="selectedTask"
+    (taskUpdated)="onTaskUpdated($event)"
+    (cancelled)="onEditCancelled()">
+  </app-add-task-form>
+
+  <div class="task-list">
+    @if (tasks$ | async; as result) {
+    @if (result.length > 0) {
+    @for (task of result; track task.id) {
+    <app-task-card
+      [task]="task"
+      (edit)="onEditTask($event)">
+    </app-task-card>
+    }
+    } @else {
+    <p class="no-tasks">Aucune tâche disponible</p>
+    }
+    } @else {
+    <p class="loading">Chargement en cours...</p>
+    }
+  </div>
+</div>

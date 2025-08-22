@@ -1,0 +1,12 @@
+/* task-list.component.css */
+.task-list {
+  display: grid;
+  gap: 15px;
+}
+
+.loading-message, .empty-message {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}

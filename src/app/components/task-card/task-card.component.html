@@ -1,0 +1,29 @@
+<div class="task-card" [class.completed]="task.completed">
+  <div class="task-header">
+    <h3>{{ task.title }}</h3>
+  </div>
+
+  @if (task.description) {
+  <p>{{ task.description }}</p>
+  }
+
+  <div class="task-meta">
+    <span>Créé le : {{ task.createdAt | date:'medium' }}</span>
+    <span class="status-badge">
+
+
+      <button mat-icon-button (click)="toggleStatus()">
+  <mat-icon class="status-icon">
+    {{ task.completed ? 'check_circle' : 'pending' }}
+  </mat-icon>
+    {{ task.completed ? 'Terminée' : 'En cours' }}
+</button>
+
+    </span>
+    <div class="task-actions">
+      <button mat-icon-button (click)="onEdit()" aria-label="Modifier la tâche">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
